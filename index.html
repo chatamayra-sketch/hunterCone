@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HunterConecta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="phone-wrapper">
+        
+        <!-- HEADER FIJO SUPERIOR -->
+        <header class="app-header">
+            <h1 class="app-welcome">¡Hola, Vecino!</h1>
+            <p class="app-subtitle">Entérate de lo que pasa hoy en Hunter.</p>
+            
+            <div class="app-search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Buscar noticias, locales..." onkeyup="if(event.key === 'Enter') executeSearch()">
+                <button class="btn-search-app" onclick="executeSearch()"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </header>
+
+        <!-- CONTENIDO DINÁMICO CON SCROLL -->
+        <main class="app-main-content">
+
+            <!-- PESTAÑA 1: INICIO -->
+            <div id="tab-home" class="web-tab active">
+                <div class="app-categories-grid">
+                    <div class="category-item" onclick="switchTabDirect('tab-vendors')">
+                        <div class="category-icon-box icon-comida"><i class="fa-solid fa-utensils"></i></div>
+                        <span>Comida</span>
+                    </div>
+                    <div class="category-item" onclick="switchTabDirect('tab-vendors')">
+                        <div class="category-icon-box icon-ropa"><i class="fa-solid fa-shirt"></i></div>
+                        <span>Ropa</span>
+                    </div>
+                    <div class="category-item" onclick="switchTabDirect('tab-vendors')">
+                        <div class="category-icon-box icon-servicios"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <span>Servicios</span>
+                    </div>
+                    <div class="category-item" onclick="switchTabDirect('tab-events')">
+                        <div class="category-icon-box icon-talleres"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span>Talleres</span>
+                    </div>
+                </div>
+
+                <h2 class="app-section-title">Destacados del día</h2>
+                
+                <!-- Tarjeta Principal de BioDelicia (Sincronizada por ID) -->
+                <div class="app-featured-card">
+                    <div class="fav-heart-btn" data-id="biodelicia" onclick="toggleWebFavorite(this)">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=60" alt="BioDelicia Donuts">
+                    <div class="featured-card-body">
+                        <h3>BioDelicia</h3>
+                        <p class="card-desc">Postres saludables y trufas de avena sin azúcar para endulzar tus tardes saludablemente.</p>
+                        <button class="btn-view-business" onclick="switchTabDirect('tab-vendors')">Ver Negocio</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 2: TODOS LOS EMPRENDIMIENTOS -->
+            <div id="tab-vendors" class="web-tab">
+                <h2 class="app-section-title">Emprendimientos en Hunter</h2>
+                <div class="app-vertical-grid">
+                    
+                    <!-- Card 1: BioDelicia -->
+                    <div class="app-vendor-card" data-search-name="biodelicia postres naturales trufas avena">
+                        <div class="fav-heart-btn-inline" data-id="biodelicia" onclick="toggleWebFavorite(this)">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&auto=format&fit=crop&q=60" alt="BioDelicia">
+                        <div class="vendor-card-details">
+                            <h3>BioDelicia</h3>
+                            <p class="card-desc">Postres saludables, trufas de avena sin azúcar y dulces naturales.</p>
+                            <span class="vendor-contact"><i class="fa-solid fa-phone"></i> +51 987 654 321</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Ropa y Confecciones -->
+                    <div class="app-vendor-card" data-search-name="moda estilo hunter ropa prendas confeccion">
+                        <div class="fav-heart-btn-inline" data-id="modahunter" onclick="toggleWebFavorite(this)">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=400&auto=format&fit=crop&q=60" alt="Moda Hunter">
+                        <div class="vendor-card-details">
+                            <h3>Moda & Estilo Hunter</h3>
+                            <p class="card-desc">Prendas de vestir en tendencia, abrigos y confección textil local.</p>
+                            <span class="vendor-contact"><i class="fa-solid fa-phone"></i> +51 912 345 678</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Servicios Técnicos -->
+                    <div class="app-vendor-card" data-search-name="servicios tecnicos multiservicios reparacion gasfiteria electricista">
+                        <div class="fav-heart-btn-inline" data-id="multiservicios" onclick="toggleWebFavorite(this)">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&auto=format&fit=crop&q=60" alt="Servicios">
+                        <div class="vendor-card-details">
+                            <h3>Multiservicios El Distrito</h3>
+                            <p class="card-desc">Servicios del hogar, fontanería, electricidad y reparaciones garantizadas.</p>
+                            <span class="vendor-contact"><i class="fa-solid fa-phone"></i> +51 933 221 100</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PESTAÑA 3: EVENTOS Y TALLERES -->
+            <div id="tab-events" class="web-tab">
+                <h2 class="app-section-title">Próximos Eventos</h2>
+                <div class="app-vertical-grid">
+                    
+                    <!-- Evento 1 -->
+                    <div class="app-vendor-card" data-search-name="feria gastronomica platos tipicos plaza">
+                        <div class="fav-heart-btn-inline" data-id="feria_gastro" onclick="toggleWebFavorite(this)">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&auto=format&fit=crop&q=60" alt="Feria">
+                        <div class="vendor-card-details">
+                            <span class="app-badge-tag bg-feria">Feria Distrital</span>
+                            <h3>Feria Gastronómica Hunter</h3>
+                            <p class="card-desc">Platos típicos preparados por los vecinos en la Plaza Principal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Evento 2 (Taller) -->
+                    <div class="app-vendor-card" data-search-name="taller mini emprendedores negocios marketing niños">
+                        <div class="fav-heart-btn-inline" data-id="taller_kids" onclick="toggleWebFavorite(this)">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&auto=format&fit=crop&q=60" alt="Taller">
+                        <div class="vendor-card-details">
+                            <span class="app-badge-tag bg-taller">Talleres</span>
+                            <h3>Mini Emprendedores v1.0</h3>
+                            <p class="card-desc">Taller interactivo de ideas de negocio innovadoras para niños y jóvenes.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PESTAÑA 4: COMPONENTE DE FAVORITOS INTERACTIVO -->
+            <div id="tab-favorites" class="web-tab">
+                <h2 class="app-section-title">Mis Favoritos</h2>
+                <div id="web-fav-container" class="app-vertical-grid">
+                    <!-- Aquí se inyectarán las copias completas de las tarjetas marcadas -->
+                    <p class="no-favs-msg">Aún no tienes elementos guardados.</p>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 5: PANEL COMPLETO DE CONFIGURACIÓN DEL USUARIO (VECINO) -->
+            <div id="tab-profile" class="web-tab">
+                <h2 class="app-section-title">Mi Portal Vecino</h2>
+                
+                <div class="user-profile-card">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <h3>Juan Pérez</h3>
+                        <p>Vecino de Jacobo Hunter</p>
+                    </div>
+                </div>
+
+                <div class="profile-options-list">
+                    <div class="profile-option-item" onclick="openProfileSetting('Editar Perfil')">
+                        <div class="option-left">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <span>Editar Datos Personales</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                    </div>
+
+                    <div class="profile-option-item" onclick="openProfileSetting('Mis Emprendimientos')">
+                        <div class="option-left">
+                            <i class="fa-solid fa-铺"></i>
+                            <i class="fa-solid fa-store"></i>
+                            <span>Registrar mi Negocio</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                    </div>
+
+                    <div class="profile-option-item" onclick="openProfileSetting('Configuración')">
+                        <div class="option-left">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración de la Cuenta</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                    </div>
+
+                    <div class="profile-option-item" onclick="openProfileSetting('Notificaciones')">
+                        <div class="option-left">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Alertas y Avisos Locales</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                    </div>
+
+                    <div class="profile-option-item" onclick="openProfileSetting('Ayuda')">
+                        <div class="option-left">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span>Centro de Ayuda y Soporte</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- MENÚ DE NAVEGACIÓN INFERIOR DE 5 BOTONES -->
+        <nav class="app-bottom-nav">
+            <a href="#" class="nav-item-link active" onclick="switchTab(event, 'tab-home')">
+                <i class="fa-solid fa-house"></i>
+                <span>Inicio</span>
+            </a>
+            <a href="#" class="nav-item-link" onclick="switchTab(event, 'tab-vendors')">
+                <i class="fa-solid fa-shop"></i>
+                <span>Negocios</span>
+            </a>
+            <a href="#" class="nav-item-link" onclick="switchTab(event, 'tab-events')">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Eventos</span>
+            </a>
+            <a href="#" class="nav-item-link" onclick="switchTab(event, 'tab-favorites')">
+                <i class="fa-solid fa-heart"></i>
+                <span>Favoritos (<span id="fav-count">0</span>)</span>
+            </a>
+            <a href="#" class="nav-item-link" onclick="switchTab(event, 'tab-profile')">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

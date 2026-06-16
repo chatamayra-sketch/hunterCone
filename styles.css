@@ -1,0 +1,139 @@
+:root {
+    --primary-color: #0c3886;
+    --accent-blue: #3a82f6;
+    --bg-light: #f4f6fa;
+    --text-main: #13274c;
+    --text-muted: #617393;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* MARCO MÓVIL SMARTPHONE */
+.phone-wrapper {
+    width: 410px;
+    height: 820px;
+    background-color: var(--bg-light);
+    border-radius: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    border: 12px solid #1e293b; 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ELEMENTOS DEL HEADER */
+.app-header { background-color: var(--bg-light); padding: 30px 24px 15px 24px; flex-shrink: 0; }
+.app-welcome { font-family: 'Poppins', sans-serif; font-size: 1.8rem; color: var(--primary-color); font-weight: 700; }
+.app-subtitle { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px; }
+
+.app-search-bar {
+    background-color: var(--white);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 6px 14px;
+    border: 1px solid #eef2f6;
+}
+.app-search-bar input { flex: 1; border: none; outline: none; padding: 8px 2px; font-size: 0.95rem; color: var(--text-main); }
+.search-icon { color: #94a3b8; margin-right: 10px; }
+.btn-search-app { background: none; border: none; color: var(--accent-blue); cursor: pointer; }
+
+/* CONTENEDOR DE SCROLL */
+.app-main-content { flex: 1; padding: 0 24px; overflow-y: auto; padding-bottom: 95px; }
+.web-tab { display: none; }
+.web-tab.active { display: block; }
+
+/* GRID CATEGORÍAS */
+.app-categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 25px; }
+.category-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.category-icon-box {
+    width: 65px; height: 65px; background-color: var(--white); border-radius: 18px;
+    display: flex; justify-content: center; align-items: center; font-size: 1.35rem; margin-bottom: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+}
+.icon-comida i { color: #3b82f6; }
+.icon-ropa i { color: #2563eb; }
+.icon-servicios i { color: #1d4ed8; }
+.icon-talleres i { color: #1e40af; }
+.category-item span { font-size: 0.8rem; font-weight: 500; color: var(--primary-color); }
+
+.app-section-title { font-family: 'Poppins', sans-serif; font-size: 1.4rem; color: var(--primary-color); margin-bottom: 15px; margin-top: 5px; }
+
+/* TARJETA DESTACADA PRINCIPAL */
+.app-featured-card { background-color: var(--white); border-radius: 28px; overflow: hidden; position: relative; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+.app-featured-card img { width: 100%; height: 190px; object-fit: cover; }
+.featured-card-body { padding: 20px; }
+.featured-card-body h3 { font-family: 'Poppins', sans-serif; color: var(--primary-color); margin-bottom: 8px; }
+.card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px; }
+.btn-view-business { background-color: var(--accent-blue); color: var(--white); border: none; width: 100%; padding: 12px; border-radius: 14px; cursor: pointer; font-weight: 500; }
+
+/* CORAZÓN EN TARJETA DESTACADA */
+.fav-heart-btn {
+    position: absolute; top: 15px; right: 15px; background-color: var(--white);
+    width: 42px; height: 42px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    color: #cbd5e1; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 5;
+    transition: color 0.2s;
+}
+.fav-heart-btn.active { color: #ef4444; }
+
+/* LISTAS VERTICALES (NEGOCIOS Y EVENTOS) */
+.app-vertical-grid { display: flex; flex-direction: column; gap: 15px; }
+.app-vendor-card { 
+    background: var(--white); border-radius: 18px; padding: 14px; 
+    display: flex; gap: 14px; align-items: center; position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+.app-vendor-card img { width: 85px; height: 85px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+.vendor-card-details { flex: 1; padding-right: 25px; }
+.vendor-card-details h3 { font-size: 1.05rem; color: var(--primary-color); font-family: 'Poppins', sans-serif; margin-bottom: 4px; }
+.vendor-card-details .card-desc { font-size: 0.82rem; margin-bottom: 6px; }
+.vendor-contact { font-size: 0.8rem; color: var(--accent-blue); font-weight: 500; }
+
+/* CORAZÓN EN FILAS INTERNAS */
+.fav-heart-btn-inline {
+    position: absolute; top: 14px; right: 14px;
+    color: #cbd5e1; font-size: 1.1rem; cursor: pointer; z-index: 5;
+    transition: color 0.2s, transform 0.1s;
+}
+.fav-heart-btn-inline.active { color: #ef4444; }
+.fav-heart-btn-inline:active { transform: scale(1.2); }
+
+/* BADGES DE EVENTOS */
+.app-badge-tag { font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; font-weight: bold; display: inline-block; margin-bottom: 4px; }
+.bg-feria { background-color: #fee2e2; color: #ef4444; }
+.bg-taller { background-color: #e0f2fe; color: #0369a1; }
+
+/* PESTAÑA PERFIL Y OPCIONES */
+.user-profile-card { background-color: var(--white); border-radius: 22px; padding: 20px; display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+.user-avatar { width: 60px; height: 60px; background-color: #dbeafe; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; color: var(--accent-blue); }
+.user-info h3 { color: var(--primary-color); font-family: 'Poppins', sans-serif; font-size: 1.15rem; }
+.user-info p { font-size: 0.85rem; color: var(--text-muted); }
+
+.profile-options-list { display: flex; flex-direction: column; gap: 12px; }
+.profile-option-item { background-color: var(--white); padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background-color 0.2s; }
+.profile-option-item:hover { background-color: #f1f5f9; }
+.option-left { display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 500; font-size: 0.95rem; }
+.option-left i { font-size: 1.2rem; color: var(--primary-color); width: 24px; text-align: center; }
+.arrow-icon { color: #cbd5e1; font-size: 0.9rem; }
+
+/* MENÚ INFERIOR FIJO */
+.app-bottom-nav {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 75px;
+    background-color: var(--white); border-top: 1px solid #eef2f6;
+    display: flex; justify-content: space-around; align-items: center; padding-bottom: 5px; z-index: 10;
+}
+.nav-item-link { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #94a3b8; font-size: 1.2rem; }
+.nav-item-link span { font-size: 0.7rem; margin-top: 4px; font-weight: 500; }
+.nav-item-link.active { color: var(--accent-blue); }
+.no-favs-msg { text-align: center; color: var(--text-muted); padding: 40px 20px; font-size: 0.9rem; width: 100%; }
